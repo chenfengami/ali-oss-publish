@@ -42,6 +42,7 @@ yarn add ali-oss-publish
   * `options.config: string`: path to the config file, defaults to try load config from "ali-oss-publish.config.js" when config is not set
   * `options.retry: ?number`: retry times when encountered non-fatal errors
   * `options.concurrency: ?number`: concurrency for publish
+  * `options.timeout: ?number`: timeout for ali oss requests, see [ali-oss-options][github:ali-oss#oss-options]
 * `cb = noop: function(err: Error[, stats: Stats])`: callback function, defaults to noop
   * `err: Error`: fatal error
   * `stats: Stats`: publish stats
@@ -94,6 +95,7 @@ publish({
   config: '/path/to/config/file.js', // defaults to try load config from 'ali-oss-publish.config.js' when config is not set
   retry: 1,
   concurrency: 4,
+  timeout: 60000, // timeout for ali oss requests, defaults to 60000ms
   force: true
 }, (err, stats) => {
   if (err) {
@@ -152,6 +154,7 @@ publish({
     -c, --config <config>        path to the config file, defaults to try load config from "ali-oss-publish.config.js" when config is not set
     --retry <retry>              retry times when encountered non-fatal errors
     --concurrency <concurrency>  concurrency for publish
+    --timeout <timeout>          timeout for ali oss requests
     --force                      force remove the files that not in the publish entry
     -h, --help                   display help for command
 ```
@@ -167,6 +170,7 @@ publish({
  ALI_OSS_PUBLISH_BUCKET | bucket
  ALI_OSS_PUBLISH_ENTRY  | entry
  ALI_OSS_PUBLISH_OUTPUT | output
+ ALI_OSS_PUBLISH_TIMEOUT| timeout
 
 ## Config File
 

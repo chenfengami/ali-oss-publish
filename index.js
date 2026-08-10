@@ -21,6 +21,7 @@ const mapper = {
   ALI_OSS_PUBLISH_BUCKET: 'bucket',
   ALI_OSS_PUBLISH_ENTRY: 'entry',
   ALI_OSS_PUBLISH_OUTPUT: 'output',
+  ALI_OSS_PUBLISH_TIMEOUT: 'timeout',
 };
 
 /**
@@ -114,6 +115,7 @@ function publish(options = {}, cb = noop) {
         token: stsToken,
         region,
         bucket,
+        timeout,
         entry = '.',
         include,
         exclude,
@@ -139,6 +141,7 @@ function publish(options = {}, cb = noop) {
         stsToken,
         region,
         bucket,
+        timeout,
       });
       const message = `publish ({ bucket: "${bucket}", region: "${region}", output: "${output}" }) start...`;
       const stats = new Stats(message);

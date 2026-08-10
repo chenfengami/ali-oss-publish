@@ -169,6 +169,10 @@ interface IPublishOptions extends IOperations {
    */
   concurrency?: number
   /**
+   * timeout for ali oss requests
+   */
+  timeout?: number
+  /**
    * force remove the files that not in the publish entry
    */
   force?: boolean

@@ -25,6 +25,7 @@ commander
   .option('-c, --config <config>', 'path to the config file, defaults to try load config from "ali-oss-publish.config.js" when config is not set')
   .option('--retry <retry>', 'retry times when encountered non-fatal errors', Number)
   .option('--concurrency <concurrency>', 'concurrency for publish', Number)
+  .option('--timeout <timeout>', 'timeout for ali oss requests', Number)
   .option('--force', 'force remove the files that not in the publish entry')
   .parse(process.argv);
 
@@ -39,6 +40,7 @@ const {
   config,
   retry,
   concurrency,
+  timeout,
   force,
 } = commander;
 
@@ -53,6 +55,7 @@ const options = {
   config,
   retry,
   concurrency,
+  timeout,
   force,
 };
 
